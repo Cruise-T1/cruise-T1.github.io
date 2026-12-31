@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="中和（Henry）的个人网站——记录自己，建设自己，更是监督自己。包含我是谁、最新动态、长期进度、作品与复盘。" />
-  <title>中和 · Henry — 个人网站</title>
+  <meta name="description" content="黄中和（Henry）的个人网站——把经济学思维 × AI 工具 × 真实项目结合起来。记录自己，建设自己，更是监督自己。" />
+  <title>黄中和 · Henry — 个人网站 V1</title>
   <style>
     :root {
       --bg: #f7f5f0;
@@ -25,11 +25,7 @@
       --radius: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
@@ -47,18 +43,8 @@
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 
     /* Navigation */
     .topbar {
@@ -81,41 +67,13 @@
       gap: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      white-space: nowrap;
-    }
+    .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+    .brand-name { font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: 0.02em; }
+    .brand-dot { color: var(--accent); }
+    .brand-sub { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.04em; }
 
-    .brand-name {
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-dot {
-      color: var(--accent);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .nav-links::-webkit-scrollbar {
-      display: none;
-    }
+    .nav-links { display: flex; align-items: center; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
 
     .nav-link {
       font-size: 13.5px;
@@ -125,19 +83,8 @@
       border-bottom: 1.5px solid transparent;
       transition: color 0.18s ease, border-color 0.18s ease;
     }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--ink);
-      border-bottom-color: var(--accent);
-    }
-
-    .nav-link .num {
-      color: var(--accent);
-      font-family: var(--serif);
-      font-weight: 600;
-      margin-right: 3px;
-    }
+    .nav-link:hover, .nav-link.active { color: var(--ink); border-bottom-color: var(--accent); }
+    .nav-link .num { color: var(--accent); font-family: var(--serif); font-weight: 600; margin-right: 3px; }
 
     .nav-ai-btn {
       font-size: 12.5px;
@@ -150,39 +97,21 @@
       white-space: nowrap;
       transition: all 0.18s ease;
     }
-
-    .nav-ai-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .nav-ai-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     /* Layout Container */
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    section { padding: 64px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+    section:last-of-type { border-bottom: none; }
 
-    section {
-      padding: 64px 0;
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: 64px;
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    /* Section Header */
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
       flex-wrap: wrap;
     }
-
     .sec-title {
       font-family: var(--serif);
       font-size: 26px;
@@ -192,30 +121,12 @@
       align-items: baseline;
       gap: 10px;
     }
-
-    .sec-num {
-      color: var(--accent);
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .sec-desc {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
+    .sec-num { color: var(--accent); font-size: 17px; font-weight: 700; }
+    .sec-desc { font-size: 13.5px; color: var(--ink-muted); }
 
     /* Hero / 一、我是谁 */
-    .hero-section {
-      padding-top: 56px;
-      padding-bottom: 64px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 44px;
-      align-items: start;
-    }
+    .hero-section { padding-top: 56px; padding-bottom: 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 44px; align-items: start; }
 
     .eyebrow {
       display: inline-flex;
@@ -227,13 +138,7 @@
       margin-bottom: 18px;
       font-weight: 600;
     }
-
-    .eyebrow-bar {
-      display: inline-block;
-      width: 22px;
-      height: 1.5px;
-      background: var(--accent);
-    }
+    .eyebrow-bar { display: inline-block; width: 22px; height: 1.5px; background: var(--accent); }
 
     .hero-title {
       font-family: var(--serif);
@@ -243,33 +148,30 @@
       letter-spacing: -0.01em;
       margin-bottom: 18px;
     }
-
-    .hero-title .accent {
-      color: var(--accent);
-    }
+    .hero-title .accent { color: var(--accent); }
 
     .hero-motto {
       font-family: var(--serif);
-      font-size: 18px;
+      font-size: 17.5px;
       color: var(--ink-secondary);
       border-left: 2.5px solid var(--accent);
       padding-left: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .hero-bio {
+    .hero-bio { color: var(--ink-secondary); font-size: 15.5px; max-width: 60ch; margin-bottom: 18px; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .pill {
+      font-size: 12.5px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: var(--surface-soft);
       color: var(--ink-secondary);
-      font-size: 15.5px;
-      max-width: 60ch;
-      margin-bottom: 28px;
+      border: 1px solid var(--line);
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
     .btn-primary {
       background: var(--ink);
@@ -283,11 +185,7 @@
       gap: 8px;
       transition: background 0.18s ease, transform 0.18s ease;
     }
-
-    .btn-primary:hover {
-      background: var(--accent);
-      transform: translateY(-1px);
-    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
 
     .btn-outline {
       background: var(--surface);
@@ -301,20 +199,14 @@
       gap: 7px;
       transition: border-color 0.18s ease, color 0.18s ease;
     }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Profile Card */
     .profile-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 24px;
     }
-
     .profile-card-head {
       display: flex;
       align-items: center;
@@ -323,136 +215,64 @@
       margin-bottom: 16px;
       border-bottom: 1px solid var(--line);
     }
+    .status-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-secondary); font-family: var(--mono); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      color: var(--ink-secondary);
-      font-family: var(--mono);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: inline-block;
-    }
-
-    .meta-list {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    .meta-item {
-      display: grid;
-      grid-template-columns: 74px 1fr;
-      gap: 10px;
-      font-size: 13.5px;
-      align-items: baseline;
-    }
-
-    .meta-label {
-      color: var(--ink-muted);
-      font-size: 12.5px;
-    }
-
-    .meta-val {
-      color: var(--ink);
-      font-weight: 500;
-    }
+    .meta-list { display: flex; flex-direction: column; gap: 13px; }
+    .meta-item { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font-size: 13.5px; align-items: baseline; }
+    .meta-label { color: var(--ink-muted); font-size: 12.5px; }
+    .meta-val { color: var(--ink); font-weight: 500; }
 
     .profile-card-foot {
       margin-top: 18px;
       padding-top: 14px;
       border-top: 1px dashed var(--line-strong);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+
+    .principles-strip {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .principle-item h3 { font-family: var(--serif); font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+    .principle-item p { font-size: 13px; color: var(--ink-secondary); line-height: 1.6; }
 
     /* 二、最新动态 */
-    .now-list {
-      border-top: 1px solid var(--line);
-    }
-
+    .now-list { border-top: 1px solid var(--line); }
     .now-row {
       display: grid;
       grid-template-columns: 104px 86px 1fr auto;
       gap: 16px;
       align-items: baseline;
-      padding: 18px 8px;
+      padding: 16px 8px;
       border-bottom: 1px solid var(--line);
       transition: background 0.16s ease;
       width: 100%;
       text-align: left;
     }
-
-    .now-row:hover {
-      background: var(--surface);
-    }
-
-    .now-date {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    .now-tag {
-      font-size: 11.5px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      text-align: center;
-      font-weight: 500;
-      display: inline-block;
-      width: fit-content;
-    }
-
-    .tag-done {
-      background: #eae6de;
-      color: var(--ink);
-    }
-
-    .tag-doing {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .tag-plan {
-      background: transparent;
-      border: 1px solid var(--line-strong);
-      color: var(--ink-secondary);
-    }
-
-    .now-text {
-      font-size: 15px;
-      color: var(--ink);
-    }
-
-    .now-arrow {
-      font-size: 13px;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      transition: color 0.16s ease, transform 0.16s ease;
-    }
-
-    .now-row:hover .now-arrow {
-      color: var(--accent);
-      transform: translateX(3px);
-    }
+    .now-row:hover { background: var(--surface); }
+    .now-date { font-family: var(--mono); font-size: 12.5px; color: var(--ink-muted); }
+    .now-tag { font-size: 11.5px; padding: 2px 8px; border-radius: 4px; text-align: center; font-weight: 500; display: inline-block; width: fit-content; }
+    .tag-done { background: #eae6de; color: var(--ink); }
+    .tag-doing { background: var(--accent-soft); color: var(--accent); }
+    .tag-explore { background: transparent; border: 1px solid var(--line-strong); color: var(--ink-secondary); }
+    .tag-exit { background: #f1efec; color: var(--ink-muted); border: 1px dashed var(--line-strong); }
+    .now-text { font-size: 14.8px; color: var(--ink); }
+    .now-arrow { font-size: 13px; color: var(--ink-muted); white-space: nowrap; transition: color 0.16s ease, transform 0.16s ease; }
+    .now-row:hover .now-arrow { color: var(--accent); transform: translateX(3px); }
 
     /* 三、长期进度 */
-    .progress-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
+    .progress-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .prog-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -463,83 +283,19 @@
       justify-content: space-between;
       gap: 16px;
     }
+    .prog-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .prog-name { font-family: var(--serif); font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .prog-sub { font-size: 13px; color: var(--ink-muted); }
+    .prog-figure { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; white-space: nowrap; }
+    .prog-figure small { font-size: 13px; color: var(--ink-muted); font-weight: 400; margin-left: 2px; }
 
-    .prog-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
+    .bar-track { width: 100%; height: 8px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.5s ease; }
 
-    .prog-name {
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .prog-sub {
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    .prog-figure {
-      font-family: var(--mono);
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .prog-figure small {
-      font-size: 13px;
-      color: var(--ink-muted);
-      font-weight: 400;
-      margin-left: 2px;
-    }
-
-    /* Bar visual */
-    .bar-track {
-      width: 100%;
-      height: 8px;
-      background: var(--surface-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.5s ease;
-    }
-
-    /* Block grid visual */
-    .block-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .block {
-      width: 18px;
-      height: 18px;
-      border-radius: 3px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-    }
-
-    .block.done {
-      background: var(--ink);
-      border-color: var(--ink);
-    }
-
-    .block.current {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
+    .block-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .block { width: 18px; height: 18px; border-radius: 3px; background: var(--surface-soft); border: 1px solid var(--line); }
+    .block.done { background: var(--ink); border-color: var(--ink); }
+    .block.current { background: var(--accent); border-color: var(--accent); }
 
     .prog-note {
       font-size: 12.5px;
@@ -550,23 +306,12 @@
       justify-content: space-between;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
-
-    .prog-legend {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      font-family: var(--mono);
-      white-space: nowrap;
-    }
+    .prog-legend { font-size: 11.5px; color: var(--ink-muted); font-family: var(--mono); white-space: nowrap; }
 
     /* 四、作品与复盘 */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .filter-btn {
       font-size: 13px;
       padding: 6px 14px;
@@ -576,24 +321,10 @@
       background: transparent;
       transition: all 0.16s ease;
     }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .filter-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-
-    .filter-btn.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    .works-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
+    .works-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .work-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -607,41 +338,20 @@
       transition: border-color 0.18s ease, transform 0.18s ease;
       cursor: pointer;
     }
-
-    .work-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .work-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .work-cat {
-      color: var(--accent);
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-
-    .work-title {
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.38;
-      margin-top: 6px;
-      margin-bottom: 8px;
-    }
-
-    .work-summary {
-      font-size: 14px;
+    .work-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .work-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-muted); gap: 8px; }
+    .work-cat { color: var(--accent); font-weight: 600; letter-spacing: 0.03em; }
+    .work-vis {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
       color: var(--ink-secondary);
-      line-height: 1.65;
+      font-family: var(--mono);
     }
-
+    .work-title { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.38; margin-top: 6px; margin-bottom: 8px; }
+    .work-summary { font-size: 14px; color: var(--ink-secondary); line-height: 1.65; }
     .work-foot {
       display: flex;
       justify-content: space-between;
@@ -651,16 +361,8 @@
       font-size: 12.5px;
       color: var(--ink-muted);
     }
-
-    .work-read {
-      color: var(--ink);
-      font-weight: 500;
-      transition: color 0.16s ease;
-    }
-
-    .work-card:hover .work-read {
-      color: var(--accent);
-    }
+    .work-read { color: var(--ink); font-weight: 500; transition: color 0.16s ease; }
+    .work-card:hover .work-read { color: var(--accent); }
 
     /* Footer */
     footer {
@@ -675,27 +377,11 @@
       font-size: 13px;
       color: var(--ink-muted);
     }
+    .footer-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .footer-btn { font-size: 13px; color: var(--ink-secondary); text-decoration: underline; text-underline-offset: 3px; transition: color 0.16s ease; }
+    .footer-btn:hover { color: var(--accent); }
 
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .footer-btn {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color 0.16s ease;
-    }
-
-    .footer-btn:hover {
-      color: var(--accent);
-    }
-
-    /* Drawer / Modal */
+    /* Drawer */
     .overlay {
       position: fixed;
       inset: 0;
@@ -705,13 +391,9 @@
       display: none;
       justify-content: flex-end;
     }
-
-    .overlay.open {
-      display: flex;
-    }
-
+    .overlay.open { display: flex; }
     .drawer {
-      width: min(620px, 100%);
+      width: min(640px, 100%);
       height: 100%;
       background: var(--bg);
       border-left: 1px solid var(--line);
@@ -720,11 +402,7 @@
       overflow: hidden;
       animation: slideIn 0.22s ease;
     }
-
-    @keyframes slideIn {
-      from { transform: translateX(24px); opacity: 0.7; }
-      to { transform: translateX(0); opacity: 1; }
-    }
+    @keyframes slideIn { from { transform: translateX(24px); opacity: 0.7; } to { transform: translateX(0); opacity: 1; } }
 
     .drawer-head {
       padding: 18px 24px;
@@ -735,89 +413,18 @@
       align-items: center;
       gap: 12px;
     }
+    .drawer-label { font-size: 12.5px; font-family: var(--mono); color: var(--accent); font-weight: 600; }
+    .close-btn { font-size: 13px; padding: 5px 12px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink-secondary); background: var(--bg); }
+    .close-btn:hover { border-color: var(--ink); color: var(--ink); }
 
-    .drawer-label {
-      font-size: 12.5px;
-      font-family: var(--mono);
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .drawer-body { padding: 28px 24px 40px; overflow-y: auto; flex: 1; }
+    .drawer-title { font-family: var(--serif); font-size: 26px; line-height: 1.3; font-weight: 700; margin-bottom: 10px; }
+    .drawer-meta { font-size: 13px; color: var(--ink-muted); font-family: var(--mono); padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
 
-    .close-btn {
-      font-size: 13px;
-      padding: 5px 12px;
-      border: 1px solid var(--line-strong);
-      border-radius: 6px;
-      color: var(--ink-secondary);
-      background: var(--bg);
-    }
-
-    .close-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-
-    .drawer-body {
-      padding: 28px 24px 40px;
-      overflow-y: auto;
-      flex: 1;
-    }
-
-    .drawer-title {
-      font-family: var(--serif);
-      font-size: 26px;
-      line-height: 1.3;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .drawer-meta {
-      font-size: 13px;
-      color: var(--ink-muted);
-      font-family: var(--mono);
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .article-block {
-      margin-bottom: 22px;
-    }
-
-    .article-block h4 {
-      font-family: var(--serif);
-      font-size: 15.5px;
-      color: var(--ink);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .article-block h4::before {
-      content: "";
-      width: 4px;
-      height: 14px;
-      background: var(--accent);
-      border-radius: 2px;
-      display: inline-block;
-    }
-
-    .article-block p {
-      color: var(--ink-secondary);
-      font-size: 14.8px;
-      line-height: 1.78;
-    }
-
-    .article-block ul {
-      padding-left: 18px;
-      color: var(--ink-secondary);
-      font-size: 14.5px;
-    }
-
-    .article-block li {
-      margin-bottom: 6px;
-    }
+    .article-block { margin-bottom: 22px; }
+    .article-block h4 { font-family: var(--serif); font-size: 15.5px; color: var(--ink); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .article-block h4::before { content: ""; width: 4px; height: 14px; background: var(--accent); border-radius: 2px; display: inline-block; }
+    .article-block p { color: var(--ink-secondary); font-size: 14.8px; line-height: 1.78; }
 
     .boundary-box {
       background: var(--surface);
@@ -845,15 +452,14 @@
       border-radius: 8px;
       padding: 18px;
       font-family: var(--mono);
-      font-size: 12.5px;
-      line-height: 1.7;
+      font-size: 12.2px;
+      line-height: 1.68;
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
       margin-bottom: 16px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -869,67 +475,24 @@
       transition: all 0.22s ease;
       z-index: 100;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Responsive */
     @media (max-width: 820px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .progress-grid,
-      .works-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .now-row {
-        grid-template-columns: 92px 1fr;
-        gap: 8px 12px;
-      }
-
-      .now-tag {
-        grid-column: 1 / 2;
-      }
-
-      .now-text {
-        grid-column: 2 / 3;
-      }
-
-      .now-arrow {
-        display: none;
-      }
-
-      .brand-sub {
-        display: none;
-      }
-
-      .nav-links {
-        gap: 14px;
-      }
+      .hero-grid, .principles-strip { grid-template-columns: 1fr; gap: 24px; }
+      .progress-grid, .works-grid { grid-template-columns: 1fr; }
+      .now-row { grid-template-columns: 96px 1fr; gap: 8px 12px; }
+      .now-tag { grid-column: 1 / 2; }
+      .now-text { grid-column: 2 / 3; }
+      .now-arrow { display: none; }
+      .brand-sub { display: none; }
+      .nav-links { gap: 14px; }
     }
 
     @media (max-width: 520px) {
-      .topbar-inner {
-        flex-wrap: wrap;
-        padding: 12px 16px;
-      }
-
-      .container {
-        padding: 0 16px;
-      }
-
-      section {
-        padding: 46px 0;
-      }
-
-      .sec-title {
-        font-size: 22px;
-      }
+      .topbar-inner { flex-wrap: wrap; padding: 12px 16px; }
+      .container { padding: 0 16px; }
+      section { padding: 46px 0; }
+      .sec-title { font-size: 22px; }
     }
   </style>
 </head>
@@ -938,8 +501,8 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#who" class="brand">
-        <span class="brand-name">中和<span class="brand-dot">.</span></span>
-        <span class="brand-sub">个人档案 · 公开记录</span>
+        <span class="brand-name">黄中和<span class="brand-dot">.</span></span>
+        <span class="brand-sub">Henry · 个人公开档案 V1</span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
@@ -962,9 +525,10 @@
             <span class="eyebrow-bar"></span>
             <span>一、我是谁 · ABOUT</span>
           </div>
-          <h1 class="hero-title">你好，我是<span class="accent">中和</span>（Henry）</h1>
+          <h1 class="hero-title">你好，我是<span class="accent">黄中和</span>（Henry）</h1>
           <p class="hero-motto">一方面建设自己，记录自己，更是监督自己。</p>
           <p class="hero-bio" id="heroBio"></p>
+          <div class="tag-row" id="interestTags"></div>
           <div class="hero-actions">
             <a href="#works" class="btn-primary">查看作品与复盘 →</a>
             <button type="button" class="btn-outline" id="copyEmailBtn">复制联系邮箱</button>
@@ -975,22 +539,24 @@
         <aside class="profile-card" aria-label="个人概况">
           <div class="profile-card-head">
             <strong style="font-family: var(--serif); font-size: 16px;">当前快照</strong>
-            <span class="status-badge"><span class="status-dot"></span>持续更新中</span>
+            <span class="status-badge"><span class="status-dot"></span>as of 2027-01-01</span>
           </div>
           <div class="meta-list" id="metaList"></div>
           <div class="profile-card-foot">
-            <span>内容边界：仅收录公开资料与个人复盘</span>
+            <span>仅收录公开级内容与本人确认可放思考/作品</span>
             <span id="updatedAt" style="font-family: var(--mono);"></span>
           </div>
         </aside>
       </div>
+
+      <div class="principles-strip" id="principlesStrip"></div>
     </section>
 
     <!-- 二、最新动态 -->
     <section id="now">
       <div class="sec-head">
         <h2 class="sec-title"><span class="sec-num">二</span>最新动态</h2>
-        <span class="sec-desc">正在推进的事与刚落地的节点，点击可看详情</span>
+        <span class="sec-desc">过去日期不代表已完成，按真实状态标注（点击可看详情）</span>
       </div>
       <div class="now-list" id="nowList"></div>
     </section>
@@ -999,7 +565,7 @@
     <section id="progress">
       <div class="sec-head">
         <h2 class="sec-title"><span class="sec-num">三</span>长期进度</h2>
-        <span class="sec-desc">把模糊的长期目标摊开在时间轴上，做没做到一目了然</span>
+        <span class="sec-desc">把模糊的目标摊开在时间轴上，做没做到一目了然</span>
       </div>
       <div class="progress-grid" id="progressGrid"></div>
     </section>
@@ -1008,7 +574,7 @@
     <section id="works">
       <div class="sec-head">
         <h2 class="sec-title"><span class="sec-num">四</span>作品与复盘</h2>
-        <span class="sec-desc">按「问题 — 方法 — 结果 — 边界」组织，方便人读也方便 AI 消化</span>
+        <span class="sec-desc">按「问题 — 方法 — 结果 — 边界/反例」组织，方便人读也方便 AI 消化</span>
       </div>
 
       <div class="filter-bar" id="filterBar"></div>
@@ -1018,7 +584,7 @@
 
   <footer>
     <div>
-      © 2026 中和 (Henry) · 纯静态单页 HTML，改顶部 <code>SITE_DATA</code> 即可更新内容
+      © 2027 黄中和 (Henry) · 纯静态单页 HTML，编辑脚本顶部 <code>SITE_DATA</code> 即可更新内容
     </div>
     <div class="footer-links">
       <button type="button" class="footer-btn" id="openLlmsFooterBtn">查看 llms.txt 文本</button>
@@ -1043,154 +609,310 @@
   <script>
     /* =====================================================================
        直接修改下面的 SITE_DATA，就能更新整站内容，无需重新搭建框架
+       注：本文件仅包含公开级（🟢）与本人确认可对外展示的思考/作品
        ===================================================================== */
     const SITE_DATA = {
-      updatedAt: "2026.12.31",
-      email: "your-name@example.com", // 上线前改成你的真实联系邮箱
-      bio: "北京师范大学经济学励耘班大二在读，关注行业研究、实证分析与 AI 提效工作流。我相信未来的简历不只是一页漂亮的 PDF，更是一个经得起人类和 AI 双重检验的公开知识库。这里不包装完美人设，只记录我真实做过的事、验证过的判断，以及踩过的坑。",
+      updatedAt: "2027.01.01",
+      email: "your-name@example.com", // 上线前替换为你的真实联系邮箱
+      bio: "一名北京师范大学 2025 级经济学励耘班本科生（大二上学期由金融学转入），正在把「经济学思维 × AI 工具 × 真实项目」结合起来，训练自己的科研能力、判断力和持续交付能力。不希望被单一的成绩或排名标签定义自己——这里既记录做得成的作品，也保留原创思考、边界与反例。",
+      interests: ["经济学", "数学", "人工智能", "哲学", "英语", "数学建模（美赛）", "摄影", "音乐/唱歌", "城市漫步", "跨文化交流"],
       meta: [
-        { label: "所在", value: "北京 · 北京师范大学" },
-        { label: "方向", value: "经济学励耘班 / 金融与行研" },
-        { label: "当前重点", value: "行研实习准备 · 实证与数模 · AI 工作流" },
-        { label: "工程原则", value: "先跑通闭环，再打磨细节" }
+        { label: "身份", value: "北京师范大学 · 经济学励耘班（大二）" },
+        { label: "升学目标", value: "争取保研清北人大（清北最高优先级，人大保底）" },
+        { label: "当前重点", value: "美赛建模 · AI 教学视频接受度研究 · 公开作品沉淀" },
+        { label: "兴趣延伸", value: "用英语介绍北京历史文化 / 跨文化交流" }
+      ],
+      principles: [
+        {
+          title: "核心价值观",
+          text: "自由探索、深度思考、创造价值、独立判断、知行合一。金钱是创造价值后的回报，而非唯一目的。"
+        },
+        {
+          title: "科研与学习方法",
+          text: "提出问题 → 查阅文献 → 建立模型 → 数据分析 → 检验结论 → 反思改进。先形成自己的理解，再用 AI 补足结构与表达。"
+        },
+        {
+          title: "与 AI 协作的边界",
+          text: "AI 是协作者与能力放大器，不替代独立思考。本人提出真实需求与判断，并承担最终结论。"
+        }
       ],
       now: [
         {
-          id: "now-1",
+          id: "now-kb",
+          date: "2027.01",
+          status: "doing",
+          statusText: "进行中",
+          title: "整理个人大知识库，上线极简个人网站 V1",
+          detail: "完成本地各类知识库、项目文档与 12 月思考笔记的盘点与分级（公开 / 谨慎 / 私密），把确认可公开的内容与脱敏后的三条原创思考主线整合为当前网站与 llms.txt。",
+          boundary: "私密日记、个人情绪、家人期望与未脱敏资料始终留在本地私密库，不进入公开网站。"
+        },
+        {
+          id: "now-baoyan",
+          date: "长期",
+          status: "doing",
+          statusText: "核心目标",
+          title: "争取保研清北人大（清北最高优先级，人大保底）",
+          detail: "围绕经济学励耘班学业、科研训练与真实项目积累推进长期准备；同时在心理上提醒自己：把保研当目标函数里的重点，而不是被优绩主义占满全部生活。",
+          boundary: "这是当前明确的升学规划（保研口径，非混用），最终结果取决于持续积累。"
+        },
+        {
+          id: "now-mcm",
           date: "2026.12",
+          status: "doing",
+          statusText: "进行中",
+          title: "数学建模（美赛）：已报名、已组队",
+          detail: "2026-12-31 本人确认已报名并完成组队，进入赛前准备阶段。",
+          boundary: "目前处于备赛阶段，尚无比赛结果。"
+        },
+        {
+          id: "now-tam",
+          date: "2026.12",
+          status: "doing",
+          statusText: "进行中",
+          title: "AI 教学视频接受度研究（扩展 TAM 研究设想）",
+          detail: "已有分工稿（研究背景部分由本人负责）与「扩展 TAM」研究设想，项目仍在持续推进中。",
+          boundary: "研究尚在进行中，未产出最终实证结果或论文。"
+        },
+        {
+          id: "now-green",
+          date: "2026.12",
+          status: "explore",
+          statusText: "探索中",
+          title: "AI 对绿色发展的影响（科研方向探索）",
+          detail: "持续关注 AI 与绿色发展交叉议题，以此训练经济学研究方法、Python 与数据分析能力。",
+          boundary: "目前为早期探索阶段，尚无正式立项、论文或成果。"
+        },
+        {
+          id: "now-tutor",
+          date: "2027.01.12",
+          status: "doing",
+          statusText: "阶段节点",
+          title: "初一家教服务：本阶段于 2027-01-12 停止",
+          detail: "期望在教学陪伴中成为「长期教育伙伴」，锻炼沟通、倾听与具体托付中的细节照顾能力；本阶段安排将于 2027-01-12 停止。",
+          boundary: "此处仅记录阶段时间节点，不公开任何学生或家庭隐私信息。"
+        },
+        {
+          id: "now-bball",
+          date: "2026.12",
+          status: "exit",
+          statusText: "已退出",
+          title: "篮球（明月杯）：已退出球队并留存履约复盘",
+          detail: "2026-12-31 确认退出明月杯球队。此前曾出现未正常参加训练且未及时沟通的情况，已在个人复盘中将其作为明确反例记录。",
+          boundary: "不把退出美化成借口，保留反例是为了监督后续对承诺的边界感与沟通及时性。"
+        },
+        {
+          id: "now-scholar",
+          date: "2026.10",
           status: "done",
           statusText: "已完成",
-          title: "完成「A 股财报速读助手」Coze Agent 原型并验证公开财报样本",
-          detail: "采用 LLM + Skill + Memory 架构，将 Python 确定性指标计算与大模型分析规则分离，已在两份 2026 Q3 公开财报（中际旭创、寒武纪）上跑通测试闭环。",
-          boundary: "仅使用公开披露财报，不含任何非公开资料；产出用于辅助快速初筛，不构成投资建议。"
+          title: "接待国际学者 Costas Arkolakis",
+          detail: "承担接机、酒店、校园网络及行程安排，并在过程中主动尝试英语交流。",
+          boundary: "属于校园服务与跨文化实践经历。"
         },
         {
-          id: "now-2",
-          date: "2026.12",
+          id: "now-intern",
+          date: "2026.07–08",
           status: "done",
-          statusText: "已上线",
-          title: "搭建极简个人网站 V1 原型，确立「内容优先、长期监督」规则",
-          detail: "放弃复杂框架和花哨交互，直接用单页静态 HTML 承载「我是谁、最新动态、长期进度、作品与复盘」4 个板块，并内置可复制的 llms.txt 摘要。",
-          boundary: "当前版本仅用于验证闭环，后续按月沉淀真正写透的作品与复盘。"
+          statusText: "已完成",
+          title: "杭州趣说教育 · 英语助教实习",
+          detail: "协助线上课堂、作业批改、口语纠音与班级社群管理。",
+          boundary: "实习起止时间为 2026-07-11 至 2026-08-25。"
         },
         {
-          id: "now-3",
-          date: "2027.01",
-          status: "plan",
-          statusText: "计划中",
-          title: "期末收尾后启动行研 1 页简历与项目演示稿精修",
-          detail: "将已完成的 AI 行研工具和学习成果浓缩为一页纸中文简历，作为投递入口；网站则承担更完整的过程展示与深度复盘。",
-          boundary: "网站是简历的放大器，不替代一页纸简历的第一轮筛选功能。"
-        },
-        {
-          id: "now-4",
-          date: "2027.02",
-          status: "doing",
-          statusText: "推进中",
-          title: "准备数模（MCM/ICM）AI 工作流与春季行研日常实习投递",
-          detail: "沉淀一套可复用到实证研究的建模辅助 Skill，并在春节后推进 0→1 的行研日常实习。",
-          boundary: "探索期计划，会随实际机会与学习反馈动态调整。"
+          id: "now-sing",
+          date: "2026.04",
+          status: "done",
+          statusText: "已完成",
+          title: "北师大外语歌曲大赛（外歌赛）晋级决赛",
+          detail: "2026-04-18 复赛演唱《Photograph》，晋级决赛。",
+          boundary: "客观表述为「复赛晋级决赛」，不夸大为未核实的最终名次。"
         }
       ],
       progress: [
         {
-          id: "prog-reports",
-          name: "公开财报精读与拆解",
-          sub: "累计用工作流+人工复核拆解的上市公司公开财报",
-          current: 2,
-          target: 30,
-          unit: "份",
-          type: "bar",
-          note: "已验证：中际旭创、寒武纪 2026 Q3",
-          legend: "长期目标 30 份"
-        },
-        {
-          id: "prog-posts",
-          name: "公开作品与踩坑复盘",
-          sub: "每一格代表一篇经得起追问的高密度长文",
-          current: 3,
-          target: 12,
+          id: "prog-works",
+          name: "公开作品、思考与复盘",
+          sub: "已收录 8 篇公开候选内容（含项目、影像、随笔与反例复盘）",
+          current: 8,
+          target: 16,
           unit: "篇",
           type: "blocks",
-          note: "黑块已完成 · 橙块进行中 · 空心待写",
-          legend: "年度目标 12 篇"
+          note: "黑块已收录 · 橙块持续迭代 · 空心待补",
+          legend: "年度目标 16 篇"
         },
         {
-          id: "prog-intern",
-          name: "行研实习里程碑",
-          sub: "从作品集准备到 0→1 日常实习与进阶研究",
-          current: 1,
+          id: "prog-research",
+          name: "科研与建模项目推进",
+          sub: "美赛已组队 · AI 教学视频接受度进行中 · 绿色发展探索中",
+          current: 2,
+          target: 4,
+          unit: "项",
+          type: "bar",
+          note: "区分「进行中」与「早期探索」，不提前计功",
+          legend: "当前 2 项进行中"
+        },
+        {
+          id: "prog-practice",
+          name: "实践与跨文化经历",
+          sub: "助教实习、南山智尚调研、WEC 访谈短片、接待国际学者",
+          current: 4,
+          target: 6,
+          unit: "项",
+          type: "blocks",
+          note: "均为 2026 年内真实完成的阶段经历",
+          legend: "4 / 6 阶段"
+        },
+        {
+          id: "prog-kb",
+          name: "个人知识库与公开化",
+          sub: "本地盘点分级 → 极简网站 V1 → 持续滚动更新",
+          current: 2,
           target: 3,
           unit: "阶段",
-          type: "blocks",
-          note: "当前处于作品集收尾，准备开启第 1 段",
-          legend: "阶段 1 / 3"
-        },
-        {
-          id: "prog-skills",
-          name: "可复用 AI 工作流 / Skill",
-          sub: "跑通「确定性脚本 + 大模型分析」端到端闭环",
-          current: 1,
-          target: 4,
-          unit: "个",
           type: "bar",
-          note: "已跑通：财报速读 Agent · 筹备中：数模 Skill",
-          legend: "先闭环再扩展"
+          note: "已完成盘点分级、思考整合与网站 V1",
+          legend: "阶段 2 / 3"
         }
       ],
       works: [
         {
+          id: "work-set-question",
+          category: "思考与随笔",
+          visibility: "🟢 公开",
+          date: "2026.12",
+          title: "自己给自己出题，不做答题人",
+          summary: "在 AI 时代，只回答别人出的题很容易被替代；围绕一个自己认定的课题持续积累，才是更稳的路径。",
+          problem: "过去的学习和考核体系默认人扮演“答题人”角色，连情绪和焦虑都绕着别人的评分尺子转。",
+          method: "开始有意识地给自己立题：搭建个人知识库、把真实项目和公开思考挂到网站上，让未来的人和 AI 先通过我的作品和课题认识我，而不是只看一页扁平简历。",
+          result: "形成了建站与持续记录的底层动机，也明确了「AI 时代人与人之间的信任更稀缺」这一判断。",
+          boundary: "自己出题不等于无视规则。现阶段仍须遵守并利用现有规则（如学业、保研与实习要求）去达成阶段目标，二者是张力而非非此即彼。"
+        },
+        {
+          id: "work-objective-fn",
+          category: "思考与随笔",
+          visibility: "🟢 公开",
+          date: "2026.12",
+          title: "目标函数与优绩主义的平衡",
+          summary: "接受一切发生，围绕自己的目标函数做选择——「快乐地变强」和认真推进长期目标并不矛盾。",
+          problem: "长期处在升学与竞争环境里，很容易把绩点、头衔和外界评价当成人生的全部度量衡。",
+          method: "尝试把“接受一切发生”作为底色，明确“最强的力量是选择”：既保留清晰的大规划（如争取保研与能力沉淀），也把真实兴趣、体验与快乐放在高于单一优绩的位置。",
+          result: "在节奏紧绷的期末季和年底节点上，更清醒地分辨哪些努力是在为自己积累，哪些只是惯性焦虑。",
+          boundary: "不拿“快乐大于优绩”当作逃避执行力的借口；自控和持续交付依然是把选择落地的底盘。"
+        },
+        {
+          id: "work-humility",
+          category: "思考与随笔",
+          visibility: "🟢 公开",
+          date: "2026.12",
+          title: "他们都是人，不是神：谦逊与理解规则",
+          summary: "接触过一些所谓“厉害的人”后，发现祛魅反而让人更踏实，也更愿意保持谦逊与敬畏。",
+          problem: "容易在仰望强者时产生不必要的距离感，又在顺境或小成就时把自己的位置看得太大。",
+          method: "通过真实交流观察他人的处事细节，同时开始阅读和关注社会规则与哲学思考，学会理解别人说话背后的真实倾向与合作前提。",
+          result: "心态更平和：对人少一些滤镜、多一些平视；对事保持敬畏，记住“别把自己看得太大”。",
+          boundary: "目前仍处于观察与学习阶段，社会规则的理解需要靠真实协作与实践反复检验，而非停留在收藏播客和听课层面。"
+        },
+        {
+          id: "work-zhixia",
+          category: "AI 与工具",
+          visibility: "🟢 公开",
+          date: "2026",
+          title: "知匣 v1.1（个人知识库工具）",
+          summary: "目前最成熟的 AI 项目之一，配有完整 README、交付说明与安全验收报告。",
+          problem: "日常学习与项目材料散落在多个文件夹中，缺乏统一的归档、检索与安全边界。",
+          method: "围绕真实个人知识管理需求推进需求定义、交付文档与安全验收闭环，在协作中保持“先服务真实问题，再谈工具形态”的原则。",
+          result: "已完成 v1.1 版本，拥有清晰的 README、交付说明与安全验收报告，适合作为对外展示的首批 AI 项目样本。",
+          boundary: "技术实现过程由助手协助完成；后续需持续验证在真实长期使用中的维护成本与留存率。"
+        },
+        {
+          id: "work-ai-essay",
+          category: "思考与随笔",
+          visibility: "🟢 公开",
+          date: "2026",
+          title: "《对 AI 的感受》随笔",
+          summary: "观点清晰、几乎无需修改即可公开的独立思考随笔。",
+          problem: "在大量使用 AI 工具的过程中，容易陷入“效率焦虑”或把工具产出误当成自己的理解。",
+          method: "以第一人称记录对 AI 的真实体验、思考边界与相处原则：把 AI 当作协作者和能力放大器，而非独立思考的替代品。",
+          result: "形成一篇立场鲜明、表达克制的随笔，可以直接作为个人网站的思想底色。",
+          boundary: "代表当前阶段的个人观察与自述，未来会随技术与自身实践的变化继续修订。"
+        },
+        {
+          id: "work-wec",
+          category: "内容与影像",
+          visibility: "🟢 公开",
+          date: "2026.05–07",
+          title: "北师大 WEC 国际交换访谈短片",
+          summary: "担任导演、采访者与剪辑，成片已发布于个人视频号（2026-05-20 ~ 07-08）。",
+          problem: "希望能用更生动、贴近学生视角的方式记录跨文化交换体验，而不是停留在宣传文字。",
+          method: "独立承担采访提纲设计、现场引导、拍摄统筹与后期剪辑，完成从选题到成片的完整交付。",
+          result: "成片已发布在本人视频号，经确认可收录进个人网站作为内容表达与项目交付的代表作。",
+          boundary: "上线独立域名后可补充视频号链接或内嵌封面图，便于访客直接跳转观看。"
+        },
+        {
+          id: "work-agent-zine",
+          category: "AI 与工具",
+          visibility: "🟢 公开",
+          date: "2026.10",
+          title: "智能体先锋队月刊（2026-10）",
+          summary: "已完成制作的 HTML 月刊，实践结构化编辑与网页端呈现。",
+          problem: "分散的 AI 探索动态与观察如果不做定期整理，很快就会被新信息淹没。",
+          method: "采用月刊形式将主题信息整理成可浏览、易分发的静态 HTML 页面。",
+          result: "产出 2026 年 10 月期完整 HTML 月刊。",
+          boundary: "后续如需挂入本网站，可作为独立子页面链接接入。"
+        },
+        {
           id: "work-earnings-agent",
           category: "AI 与工具",
+          visibility: "🟢 公开",
           date: "2026.12",
           title: "A 股财报速读助手（Coze Agent）",
-          summary: "把财报初筛拆成「Python 算指标 + LLM 按护栏分析」两层，在两份 2026 Q3 公开财报上跑通测试。",
-          problem: "新手读上市公司季报/年报时，容易在寻找核心指标、计算同比环比和检查异常信号上耗费大量时间，且直接丢给大模型容易产生数值幻觉。",
-          method: "采用 LLM + Skill + Memory 架构：用 Python 脚本（calc_metrics.py）负责确定性财务指标计算，用分析规则文件（analyst_rules.md）约束 6 条分析师护栏，配合台账表记录跟踪结果。",
-          result: "已在两份 2026 Q3 公开披露财报（中际旭创、寒武纪）上完成端到端跑通与交叉核验，能够稳定输出结构化速读卡片与重点关注点。",
-          boundary: "只处理公开披露财报，严禁上传任何非公开材料；它解决的是“初筛提效”，不能替代对行业格局、管理层与估值体系的深度研究。"
+          summary: "把确定性 Python 计算与大模型分析规则分离，在公开披露财报样本上完成验证。",
+          problem: "直接把财报全文丢给大模型容易产生数值幻觉，人工初筛则耗费较多时间在指标提取与核对上。",
+          method: "采用 LLM + Skill + Memory 架构，将数值计算交给 Python 脚本，分析视角用规则护栏约束。",
+          result: "已在公开披露财报样本上跑通端到端测试闭环，并整理出可随简历展示的结构化汇报稿。",
+          boundary: "仅处理公开披露财报，严禁上传任何非公开材料；不构成投资建议，也不能替代深度产业调研。"
         },
         {
-          id: "work-site-mvp",
+          id: "work-portrait",
+          category: "内容与影像",
+          visibility: "已确认可放",
+          date: "2026",
+          title: "个人写真精选",
+          summary: "本人确认可放入个人网站作品集的影像板块，建议精选并脱敏后对外展示。",
+          problem: "除了研究和工具，个人网站也可以保留真实的审美表达与生活状态。",
+          method: "从个人影像中精选少量克制、风格统一的作品，作为视觉切片呈现。",
+          result: "当前 V1 原型已预留位置与说明，不引用任何本地私有路径。",
+          boundary: "虽已确认可放，但仍建议上线前再次挑选尺寸与构图，避免暴露不必要的个人生活细节。"
+        },
+        {
+          id: "work-nanshan",
+          category: "研究与实践",
+          visibility: "脱敏展示",
+          date: "2026.07",
+          title: "南山智尚调研报告（「Youth然见南山」团队二等奖）",
+          summary: "2026-07-20~25 实地调研，作为调研队队员参与完成报告并获团队二等奖。",
+          problem: "通过真实企业调研理解产业发展与微观运行，弥补纯课堂理论与现实之间的距离。",
+          method: "随团队完成实地走访、资料梳理与报告协作。",
+          result: "项目最终获团队二等奖；去个人信息后可作为实践研究代表作展示。",
+          boundary: "公开展示时需去除队员个人隐私信息与未脱敏原始材料。"
+        },
+        {
+          id: "work-reflection",
           category: "踩坑复盘",
+          visibility: "🟢 公开",
           date: "2026.12",
-          title: "个人网站从 0 到 1：为什么我决定放弃复杂结构",
-          summary: "从想做“数字花园”到收敛成一个单页 HTML：想通了「内容密度」比「酷炫壳子」重要得多。",
-          problem: "决定建站时最容易掉进的陷阱是：花好几天挑主题、设计多级目录、想加评论区和动效，结果上线前就已经耗光了写内容的耐心。",
-          method: "强制切割「私密知识库」与「公开网站」：原始草稿、情绪和未验证想法留在本地 Markdown；公开站只保留 4 个板块，把全部数据收拢在顶部一个 SITE_DATA 对象里，零构建成本直接丢进 GitHub。",
-          result: "用最朴素的暖白底、炭黑字和亮橙强调色完成 V1 原型，同时内置 llms.txt 文本视图，人类扫读轻松，AI 抓取也没歧义。",
-          boundary: "没有做后端搜索、相册库和评论功能。现阶段如果因为追求功能齐全而耽误写作，反而是本末倒置。"
-        },
-        {
-          id: "work-presentation",
-          category: "AI 与工具",
-          date: "2026.12",
-          title: "AI 行研提效工具演示（结构化汇报稿）",
-          summary: "把技术原型翻译成面试官和业务带教能一眼看懂的 1 页式/A4 可打印作品展示。",
-          problem: "技术实现细节太多时，非技术背景的面试官很难在 30 秒内看懂“你到底解决了什么问题、和直接用 ChatGPT 有什么区别”。",
-          method: "围绕业务痛点、架构拆解、真实样本对照以及客观限制 4 个维度重构表达，把内部代码和规则提炼成清晰的图表与结论。",
-          result: "形成可随简历附带的演示材料，明确区分“已验证的能力”与“尚未覆盖的边界”，避免过度包装。",
-          boundary: "目前仅针对 A 股财报速读这一单点场景，后续需结合真实实习中的卖方/买方工作流继续迭代。"
-        },
-        {
-          id: "work-modeling-skill",
-          category: "研究与方法",
-          date: "2027.02",
-          title: "数模与实证研究 AI 工作流（筹备中）",
-          summary: "探索如何把确定性统计检验、代码复现与 AI 辅助论证结合，形成可复用的研究 Skill。",
-          problem: "做数模比赛和实证研究时，最大的风险不是写不出代码，而是假设检验不严谨、口径前后打架，以及 AI 生成的解释脱离真实数据。",
-          method: "延续“成熟工具 + Python 计算与 LLM 分析分离”的原则，把数据处理、模型检验与文字撰写的边界划清，建立可追溯的检查清单。",
-          result: "目前处于框架设计与素材积累阶段，预计在 2027 年 2 月实战中完成第一轮验证并公开复盘。",
-          boundary: "尚未产出最终实测结果，这里先公开挂号作为进度监督；完成后再补齐真实指标与踩坑细节。"
+          title: "为什么我同时记录「优势」与「反例」",
+          summary: "把履约不足、热度回落与阶段边界坦诚写下来，比堆砌赞美更有监督作用。",
+          problem: "自我介绍和个人网站很容易滑向“报喜不报忧”，久而久之连自己都会被美化后的标签欺骗。",
+          method: "每条优势假设都同时记录「支持证据」与「反例/边界」——例如在具体托付中能照顾细节，但也坦诚记下篮球（明月杯）未能正常训练且未及时沟通这一明确反例。",
+          result: "形成可修正的观察框架，而非固定人格标签，让网站真正起到「监督自己」的作用。",
+          boundary: "这里只做行为与协作复盘，不给自己贴心理或人格定论；一切以持续行动为检验。"
         }
       ]
     };
 
-    const categories = ["全部", "AI 与工具", "研究与方法", "踩坑复盘"];
+    const categories = ["全部", "思考与随笔", "AI 与工具", "内容与影像", "研究与实践", "踩坑复盘"];
     let activeCategory = "全部";
-    let activeWorkIndex = -1;
 
-    // Helpers
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -1237,10 +959,11 @@
 
     function buildLlmsText() {
       const metaLines = SITE_DATA.meta.map(m => `- ${m.label}: ${m.value}`).join("\n");
+      const principleLines = SITE_DATA.principles.map(p => `- ${p.title}: ${p.text}`).join("\n");
       const nowLines = SITE_DATA.now.map(n => `- [${n.date}][${n.statusText}] ${n.title}`).join("\n");
       const progLines = SITE_DATA.progress.map(p => `- ${p.name}: ${p.current}/${p.target} ${p.unit}（${p.note}）`).join("\n");
       const workLines = SITE_DATA.works.map(w => [
-        `### ${w.title} (${w.category} · ${w.date})`,
+        `### ${w.title} (${w.category} · ${w.date} · ${w.visibility})`,
         `- 摘要: ${w.summary}`,
         `- 问题: ${w.problem}`,
         `- 方法: ${w.method}`,
@@ -1248,45 +971,59 @@
         `- 边界: ${w.boundary}`
       ].join("\n")).join("\n\n");
 
-      return `# 中和 (Henry) — 个人档案与公开知识库
-> 最后更新: ${SITE_DATA.updatedAt}
+      return `# 黄中和 (Henry) — 个人公开档案与知识库摘要
+> as_of: 2027-01-01
+> 信息分级: 仅包含公开级（🟢）与本人确认可对外展示的思考/作品；不含学号、成绩排名、考试分数、私密日记、家人期望、社交隐私或本地路径
 > 联系方式: ${SITE_DATA.email}
 
-## 简介
+## 一、我是谁
 ${SITE_DATA.bio}
 
-## 当前快照
+### 基本概况
 ${metaLines}
 
-## 最新动态
+### 关注与兴趣
+${SITE_DATA.interests.join(" · ")}
+
+### 价值观与方法
+${principleLines}
+
+## 二、最新动态（截至 2027-01-01）
 ${nowLines}
 
-## 长期进度
+## 三、长期进度
 ${progLines}
 
-## 作品与复盘
+## 四、作品与复盘
 ${workLines}
 `;
     }
 
-    // Render Hero & Meta
     function renderHero() {
       document.getElementById("heroBio").textContent = SITE_DATA.bio;
       document.getElementById("updatedAt").textContent = `更新于 ${SITE_DATA.updatedAt}`;
-      const list = document.getElementById("metaList");
-      list.innerHTML = SITE_DATA.meta.map(item => `
+      document.getElementById("interestTags").innerHTML = SITE_DATA.interests.map(t => `<span class="pill">${escapeHtml(t)}</span>`).join("");
+      document.getElementById("metaList").innerHTML = SITE_DATA.meta.map(item => `
         <div class="meta-item">
           <span class="meta-label">${escapeHtml(item.label)}</span>
           <span class="meta-val">${escapeHtml(item.value)}</span>
         </div>
       `).join("");
+      document.getElementById("principlesStrip").innerHTML = SITE_DATA.principles.map(p => `
+        <div class="principle-item">
+          <h3>${escapeHtml(p.title)}</h3>
+          <p>${escapeHtml(p.text)}</p>
+        </div>
+      `).join("");
     }
 
-    // Render Now Timeline
     function renderNow() {
       const wrap = document.getElementById("nowList");
       wrap.innerHTML = SITE_DATA.now.map((item, idx) => {
-        const tagCls = item.status === "done" ? "tag-done" : (item.status === "doing" ? "tag-doing" : "tag-plan");
+        const tagCls =
+          item.status === "done" ? "tag-done" :
+          item.status === "doing" ? "tag-doing" :
+          item.status === "exit" ? "tag-exit" : "tag-explore";
         return `
           <button type="button" class="now-row" data-now-idx="${idx}">
             <span class="now-date">${escapeHtml(item.date)}</span>
@@ -1296,16 +1033,11 @@ ${workLines}
           </button>
         `;
       }).join("");
-
       wrap.querySelectorAll(".now-row").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const item = SITE_DATA.now[Number(btn.dataset.nowIdx)];
-          openNowDrawer(item);
-        });
+        btn.addEventListener("click", () => openNowDrawer(SITE_DATA.now[Number(btn.dataset.nowIdx)]));
       });
     }
 
-    // Render Progress Cards
     function renderProgress() {
       const grid = document.getElementById("progressGrid");
       grid.innerHTML = SITE_DATA.progress.map(p => {
@@ -1319,13 +1051,8 @@ ${workLines}
           }
           visual = `<div class="block-row" aria-label="进度格点">${blocks.join("")}</div>`;
         } else {
-          visual = `
-            <div class="bar-track" aria-label="进度条">
-              <div class="bar-fill" style="width:${pct}%"></div>
-            </div>
-          `;
+          visual = `<div class="bar-track" aria-label="进度条"><div class="bar-fill" style="width:${pct}%"></div></div>`;
         }
-
         return `
           <article class="prog-card">
             <div class="prog-top">
@@ -1345,15 +1072,11 @@ ${workLines}
       }).join("");
     }
 
-    // Render Filter & Works
     function renderFilters() {
       const bar = document.getElementById("filterBar");
       bar.innerHTML = categories.map(cat => `
-        <button type="button" class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${escapeHtml(cat)}">
-          ${escapeHtml(cat)}
-        </button>
+        <button type="button" class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>
       `).join("");
-
       bar.querySelectorAll(".filter-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           activeCategory = btn.dataset.cat;
@@ -1365,10 +1088,7 @@ ${workLines}
 
     function renderWorks() {
       const grid = document.getElementById("worksGrid");
-      const items = activeCategory === "全部"
-        ? SITE_DATA.works
-        : SITE_DATA.works.filter(w => w.category === activeCategory);
-
+      const items = activeCategory === "全部" ? SITE_DATA.works : SITE_DATA.works.filter(w => w.category === activeCategory);
       grid.innerHTML = items.map(w => {
         const globalIdx = SITE_DATA.works.findIndex(x => x.id === w.id);
         return `
@@ -1376,7 +1096,10 @@ ${workLines}
             <div>
               <div class="work-meta">
                 <span class="work-cat">${escapeHtml(w.category)}</span>
-                <span style="font-family: var(--mono);">${escapeHtml(w.date)}</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span class="work-vis">${escapeHtml(w.visibility)}</span>
+                  <span style="font-family: var(--mono);">${escapeHtml(w.date)}</span>
+                </span>
               </div>
               <h3 class="work-title">${escapeHtml(w.title)}</h3>
               <p class="work-summary">${escapeHtml(w.summary)}</p>
@@ -1388,49 +1111,30 @@ ${workLines}
           </article>
         `;
       }).join("");
-
       grid.querySelectorAll(".work-card").forEach(card => {
         const open = () => openWorkDrawer(Number(card.dataset.workIdx));
         card.addEventListener("click", open);
         card.addEventListener("keydown", e => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            open();
-          }
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
         });
       });
     }
 
-    // Drawer controls
     const overlay = document.getElementById("drawerOverlay");
     const drawerLabel = document.getElementById("drawerLabel");
     const drawerBody = document.getElementById("drawerBody");
     const drawerFoot = document.getElementById("drawerFoot");
 
-    function showDrawer() {
-      overlay.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeDrawer() {
-      overlay.classList.remove("open");
-      document.body.style.overflow = "";
-    }
+    function showDrawer() { overlay.classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeDrawer() { overlay.classList.remove("open"); document.body.style.overflow = ""; }
 
     function openNowDrawer(item) {
-      activeWorkIndex = -1;
       drawerLabel.textContent = `最新动态 · ${item.date}`;
       drawerBody.innerHTML = `
         <h3 class="drawer-title" id="drawerTitle">${escapeHtml(item.title)}</h3>
-        <div class="drawer-meta">状态：${escapeHtml(item.statusText)} · 记录日期：${escapeHtml(item.date)}</div>
-        <div class="article-block">
-          <h4>进展说明</h4>
-          <p>${escapeHtml(item.detail)}</p>
-        </div>
-        <div class="article-block">
-          <h4>说明与边界</h4>
-          <div class="boundary-box">${escapeHtml(item.boundary)}</div>
-        </div>
+        <div class="drawer-meta">状态：${escapeHtml(item.statusText)} · 时间：${escapeHtml(item.date)}</div>
+        <div class="article-block"><h4>进展与说明</h4><p>${escapeHtml(item.detail)}</p></div>
+        <div class="article-block"><h4>边界与备注</h4><div class="boundary-box">${escapeHtml(item.boundary)}</div></div>
       `;
       drawerFoot.innerHTML = `
         <span style="font-size:12.5px;color:var(--ink-muted);">来自「二、最新动态」</span>
@@ -1441,29 +1145,16 @@ ${workLines}
     }
 
     function openWorkDrawer(idx) {
-      activeWorkIndex = idx;
       const w = SITE_DATA.works[idx];
       if (!w) return;
-      drawerLabel.textContent = `作品与复盘 · ${w.category}`;
+      drawerLabel.textContent = `作品与复盘 · ${w.category} · ${w.visibility}`;
       drawerBody.innerHTML = `
         <h3 class="drawer-title" id="drawerTitle">${escapeHtml(w.title)}</h3>
         <div class="drawer-meta">${escapeHtml(w.date)} · 结构：问题 / 方法 / 结果 / 边界</div>
-        <div class="article-block">
-          <h4>要解决的问题</h4>
-          <p>${escapeHtml(w.problem)}</p>
-        </div>
-        <div class="article-block">
-          <h4>方法与做法</h4>
-          <p>${escapeHtml(w.method)}</p>
-        </div>
-        <div class="article-block">
-          <h4>真实结果</h4>
-          <p>${escapeHtml(w.result)}</p>
-        </div>
-        <div class="article-block">
-          <h4>客观边界与反思</h4>
-          <div class="boundary-box">${escapeHtml(w.boundary)}</div>
-        </div>
+        <div class="article-block"><h4>要解决的问题</h4><p>${escapeHtml(w.problem)}</p></div>
+        <div class="article-block"><h4>方法与做法</h4><p>${escapeHtml(w.method)}</p></div>
+        <div class="article-block"><h4>真实结果</h4><p>${escapeHtml(w.result)}</p></div>
+        <div class="article-block"><h4>客观边界与反思</h4><div class="boundary-box">${escapeHtml(w.boundary)}</div></div>
       `;
       const prevDisabled = idx <= 0 ? "disabled style='opacity:0.4;cursor:not-allowed'" : "";
       const nextDisabled = idx >= SITE_DATA.works.length - 1 ? "disabled style='opacity:0.4;cursor:not-allowed'" : "";
@@ -1472,54 +1163,38 @@ ${workLines}
         <span style="font-family:var(--mono);font-size:12px;color:var(--ink-muted);">${idx + 1} / ${SITE_DATA.works.length}</span>
         <button type="button" class="btn-outline" id="nextWorkBtn" ${nextDisabled}>下一篇 →</button>
       `;
-      const prevBtn = document.getElementById("prevWorkBtn");
-      const nextBtn = document.getElementById("nextWorkBtn");
-      if (idx > 0) prevBtn.addEventListener("click", () => openWorkDrawer(idx - 1));
-      if (idx < SITE_DATA.works.length - 1) nextBtn.addEventListener("click", () => openWorkDrawer(idx + 1));
+      if (idx > 0) document.getElementById("prevWorkBtn").addEventListener("click", () => openWorkDrawer(idx - 1));
+      if (idx < SITE_DATA.works.length - 1) document.getElementById("nextWorkBtn").addEventListener("click", () => openWorkDrawer(idx + 1));
       showDrawer();
     }
 
     function openLlmsDrawer() {
-      activeWorkIndex = -1;
       const text = buildLlmsText();
       drawerLabel.textContent = "AI 可读层 · /llms.txt";
       drawerBody.innerHTML = `
         <h3 class="drawer-title" id="drawerTitle">给 AI 初筛阅读的纯文本摘要</h3>
-        <div class="drawer-meta">自动从 SITE_DATA 生成 · 也可直接保存为仓库根目录的 llms.txt</div>
+        <div class="drawer-meta">与当前页面数据同步 · 仅含公开级内容</div>
         <p style="font-size:14px;color:var(--ink-secondary);margin-bottom:16px;">
-          相比花哨排版，未来负责初筛的 AI Agent 更喜欢干净、结构化、带客观边界的纯文本。把下面内容另存为根目录 <code>llms.txt</code>，或直接发给任何 AI 阅读。
+          相比排版视觉，AI 更依赖结构清晰、事实与边界分明的纯文本。你可以直接复制以下内容保存为仓库根目录的 <code>llms.txt</code>。
         </p>
-        <pre class="llms-pre" id="llmsPre">${escapeHtml(text)}</pre>
+        <pre class="llms-pre">${escapeHtml(text)}</pre>
       `;
       drawerFoot.innerHTML = `
-        <span style="font-size:12.5px;color:var(--ink-muted);">已同步当前页面数据</span>
+        <span style="font-size:12.5px;color:var(--ink-muted);">已同步 SITE_DATA</span>
         <button type="button" class="btn-primary" id="copyLlmsBtn">复制 llms.txt 全文</button>
       `;
-      document.getElementById("copyLlmsBtn").addEventListener("click", () => {
-        copyText(text, "已复制 llms.txt 文本");
-      });
+      document.getElementById("copyLlmsBtn").addEventListener("click", () => copyText(text, "已复制 llms.txt 文本"));
       showDrawer();
     }
 
-    // Global Listeners
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    overlay.addEventListener("click", e => {
-      if (e.target === overlay) closeDrawer();
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && overlay.classList.contains("open")) {
-        closeDrawer();
-      }
-    });
-
-    document.getElementById("copyEmailBtn").addEventListener("click", () => {
-      copyText(SITE_DATA.email, `已复制邮箱：${SITE_DATA.email}`);
-    });
+    overlay.addEventListener("click", e => { if (e.target === overlay) closeDrawer(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && overlay.classList.contains("open")) closeDrawer(); });
+    document.getElementById("copyEmailBtn").addEventListener("click", () => copyText(SITE_DATA.email, `已复制邮箱：${SITE_DATA.email}`));
     document.getElementById("openLlmsBtn").addEventListener("click", openLlmsDrawer);
     document.getElementById("openLlmsHeroBtn").addEventListener("click", openLlmsDrawer);
     document.getElementById("openLlmsFooterBtn").addEventListener("click", openLlmsDrawer);
 
-    // Active nav highlight on scroll
     const navLinks = Array.from(document.querySelectorAll(".nav-link"));
     const sections = navLinks.map(l => document.querySelector(l.getAttribute("href"))).filter(Boolean);
     window.addEventListener("scroll", () => {
@@ -1528,12 +1203,9 @@ ${workLines}
         const rect = sec.getBoundingClientRect();
         if (rect.top <= 130) currentId = sec.id;
       }
-      navLinks.forEach(l => {
-        l.classList.toggle("active", l.getAttribute("href") === `#${currentId}`);
-      });
+      navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === `#${currentId}`));
     }, { passive: true });
 
-    // Init
     renderHero();
     renderNow();
     renderProgress();
