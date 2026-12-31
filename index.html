@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="中和（Henry）的个人网站——记录自己，建设自己，更是监督自己。包含我是谁、最新动态、长期进度、作品与复盘。" />
+  <title>中和 · Henry — 个人网站</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-soft: #f0ece4;
+      --ink: #1c1b19;
+      --ink-secondary: #57524b;
+      --ink-muted: #8a8379;
+      --line: #e2dcd1;
+      --line-strong: #cfc7ba;
+      --accent: #e85d2a;
+      --accent-hover: #cf4c1c;
+      --accent-soft: rgba(232, 93, 42, 0.09);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+      --sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      --max-w: 1040px;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 15.5px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-link {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-link .num {
+      color: var(--accent);
+      font-family: var(--serif);
+      font-weight: 600;
+      margin-right: 3px;
+    }
+
+    .nav-ai-btn {
+      font-size: 12.5px;
+      font-family: var(--mono);
+      padding: 5px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .nav-ai-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 64px;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .sec-num {
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .sec-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Hero / 一、我是谁 */
+    .hero-section {
+      padding-top: 56px;
+      padding-bottom: 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .eyebrow-bar {
+      display: inline-block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+
+    .hero-title .accent {
+      color: var(--accent);
+    }
+
+    .hero-motto {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--ink-secondary);
+      border-left: 2.5px solid var(--accent);
+      padding-left: 14px;
+      margin-bottom: 22px;
+    }
+
+    .hero-bio {
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .profile-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-family: var(--mono);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .meta-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      font-size: 13.5px;
+      align-items: baseline;
+    }
+
+    .meta-label {
+      color: var(--ink-muted);
+      font-size: 12.5px;
+    }
+
+    .meta-val {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .profile-card-foot {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 二、最新动态 */
+    .now-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .now-row {
+      display: grid;
+      grid-template-columns: 104px 86px 1fr auto;
+      gap: 16px;
+      align-items: baseline;
+      padding: 18px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.16s ease;
+      width: 100%;
+      text-align: left;
+    }
+
+    .now-row:hover {
+      background: var(--surface);
+    }
+
+    .now-date {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .now-tag {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-align: center;
+      font-weight: 500;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .tag-done {
+      background: #eae6de;
+      color: var(--ink);
+    }
+
+    .tag-doing {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-plan {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-secondary);
+    }
+
+    .now-text {
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .now-arrow {
+      font-size: 13px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 0.16s ease, transform 0.16s ease;
+    }
+
+    .now-row:hover .now-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* 三、长期进度 */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .prog-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .prog-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .prog-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .prog-figure {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .prog-figure small {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 400;
+      margin-left: 2px;
+    }
+
+    /* Bar visual */
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* Block grid visual */
+    .block-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .block {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .block.done {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .block.current {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .prog-note {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .prog-legend {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+
+    /* 四、作品与复盘 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-secondary);
+      background: transparent;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+      cursor: pointer;
+    }
+
+    .work-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .work-cat {
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .work-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .work-summary {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .work-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .work-read {
+      color: var(--ink);
+      font-weight: 500;
+      transition: color 0.16s ease;
+    }
+
+    .work-card:hover .work-read {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-btn {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.16s ease;
+    }
+
+    .footer-btn:hover {
+      color: var(--accent);
+    }
+
+    /* Drawer / Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(28, 27, 25, 0.36);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(620px, 100%);
+      height: 100%;
+      background: var(--bg);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideIn 0.22s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(24px); opacity: 0.7; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .drawer-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-label {
+      font-size: 12.5px;
+      font-family: var(--mono);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .close-btn {
+      font-size: 13px;
+      padding: 5px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      color: var(--ink-secondary);
+      background: var(--bg);
+    }
+
+    .close-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .drawer-body {
+      padding: 28px 24px 40px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .drawer-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .article-block {
+      margin-bottom: 22px;
+    }
+
+    .article-block h4 {
+      font-family: var(--serif);
+      font-size: 15.5px;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .article-block h4::before {
+      content: "";
+      width: 4px;
+      height: 14px;
+      background: var(--accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .article-block p {
+      color: var(--ink-secondary);
+      font-size: 14.8px;
+      line-height: 1.78;
+    }
+
+    .article-block ul {
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    .article-block li {
+      margin-bottom: 6px;
+    }
+
+    .boundary-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--ink);
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 13.8px;
+      color: var(--ink-secondary);
+    }
+
+    .drawer-foot {
+      padding: 14px 24px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .llms-pre {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .progress-grid,
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .now-row {
+        grid-template-columns: 92px 1fr;
+        gap: 8px 12px;
+      }
+
+      .now-tag {
+        grid-column: 1 / 2;
+      }
+
+      .now-text {
+        grid-column: 2 / 3;
+      }
+
+      .now-arrow {
+        display: none;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      section {
+        padding: 46px 0;
+      }
+
+      .sec-title {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#who" class="brand">
+        <span class="brand-name">中和<span class="brand-dot">.</span></span>
+        <span class="brand-sub">个人档案 · 公开记录</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#who" class="nav-link active"><span class="num">一</span>我是谁</a>
+        <a href="#now" class="nav-link"><span class="num">二</span>最新动态</a>
+        <a href="#progress" class="nav-link"><span class="num">三</span>长期进度</a>
+        <a href="#works" class="nav-link"><span class="num">四</span>作品与复盘</a>
+      </nav>
+
+      <button type="button" class="nav-ai-btn" id="openLlmsBtn">llms.txt</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 一、我是谁 -->
+    <section id="who" class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-bar"></span>
+            <span>一、我是谁 · ABOUT</span>
+          </div>
+          <h1 class="hero-title">你好，我是<span class="accent">中和</span>（Henry）</h1>
+          <p class="hero-motto">一方面建设自己，记录自己，更是监督自己。</p>
+          <p class="hero-bio" id="heroBio"></p>
+          <div class="hero-actions">
+            <a href="#works" class="btn-primary">查看作品与复盘 →</a>
+            <button type="button" class="btn-outline" id="copyEmailBtn">复制联系邮箱</button>
+            <button type="button" class="btn-outline" id="openLlmsHeroBtn">给 AI 读的摘要</button>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="个人概况">
+          <div class="profile-card-head">
+            <strong style="font-family: var(--serif); font-size: 16px;">当前快照</strong>
+            <span class="status-badge"><span class="status-dot"></span>持续更新中</span>
+          </div>
+          <div class="meta-list" id="metaList"></div>
+          <div class="profile-card-foot">
+            <span>内容边界：仅收录公开资料与个人复盘</span>
+            <span id="updatedAt" style="font-family: var(--mono);"></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 二、最新动态 -->
+    <section id="now">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">二</span>最新动态</h2>
+        <span class="sec-desc">正在推进的事与刚落地的节点，点击可看详情</span>
+      </div>
+      <div class="now-list" id="nowList"></div>
+    </section>
+
+    <!-- 三、长期进度 -->
+    <section id="progress">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">三</span>长期进度</h2>
+        <span class="sec-desc">把模糊的长期目标摊开在时间轴上，做没做到一目了然</span>
+      </div>
+      <div class="progress-grid" id="progressGrid"></div>
+    </section>
+
+    <!-- 四、作品与复盘 -->
+    <section id="works">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">四</span>作品与复盘</h2>
+        <span class="sec-desc">按「问题 — 方法 — 结果 — 边界」组织，方便人读也方便 AI 消化</span>
+      </div>
+
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="works-grid" id="worksGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      © 2026 中和 (Henry) · 纯静态单页 HTML，改顶部 <code>SITE_DATA</code> 即可更新内容
+    </div>
+    <div class="footer-links">
+      <button type="button" class="footer-btn" id="openLlmsFooterBtn">查看 llms.txt 文本</button>
+      <a href="#who" class="footer-btn">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <!-- 抽屉：阅读文章 / 动态详情 / llms.txt -->
+  <div class="overlay" id="drawerOverlay" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer">
+      <div class="drawer-head">
+        <span class="drawer-label" id="drawerLabel">ARTICLE</span>
+        <button type="button" class="close-btn" id="closeDrawerBtn">关闭 (ESC)</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       直接修改下面的 SITE_DATA，就能更新整站内容，无需重新搭建框架
+       ===================================================================== */
+    const SITE_DATA = {
+      updatedAt: "2026.12.31",
+      email: "your-name@example.com", // 上线前改成你的真实联系邮箱
+      bio: "北京师范大学经济学励耘班大二在读，关注行业研究、实证分析与 AI 提效工作流。我相信未来的简历不只是一页漂亮的 PDF，更是一个经得起人类和 AI 双重检验的公开知识库。这里不包装完美人设，只记录我真实做过的事、验证过的判断，以及踩过的坑。",
+      meta: [
+        { label: "所在", value: "北京 · 北京师范大学" },
+        { label: "方向", value: "经济学励耘班 / 金融与行研" },
+        { label: "当前重点", value: "行研实习准备 · 实证与数模 · AI 工作流" },
+        { label: "工程原则", value: "先跑通闭环，再打磨细节" }
+      ],
+      now: [
+        {
+          id: "now-1",
+          date: "2026.12",
+          status: "done",
+          statusText: "已完成",
+          title: "完成「A 股财报速读助手」Coze Agent 原型并验证公开财报样本",
+          detail: "采用 LLM + Skill + Memory 架构，将 Python 确定性指标计算与大模型分析规则分离，已在两份 2026 Q3 公开财报（中际旭创、寒武纪）上跑通测试闭环。",
+          boundary: "仅使用公开披露财报，不含任何非公开资料；产出用于辅助快速初筛，不构成投资建议。"
+        },
+        {
+          id: "now-2",
+          date: "2026.12",
+          status: "done",
+          statusText: "已上线",
+          title: "搭建极简个人网站 V1 原型，确立「内容优先、长期监督」规则",
+          detail: "放弃复杂框架和花哨交互，直接用单页静态 HTML 承载「我是谁、最新动态、长期进度、作品与复盘」4 个板块，并内置可复制的 llms.txt 摘要。",
+          boundary: "当前版本仅用于验证闭环，后续按月沉淀真正写透的作品与复盘。"
+        },
+        {
+          id: "now-3",
+          date: "2027.01",
+          status: "plan",
+          statusText: "计划中",
+          title: "期末收尾后启动行研 1 页简历与项目演示稿精修",
+          detail: "将已完成的 AI 行研工具和学习成果浓缩为一页纸中文简历，作为投递入口；网站则承担更完整的过程展示与深度复盘。",
+          boundary: "网站是简历的放大器，不替代一页纸简历的第一轮筛选功能。"
+        },
+        {
+          id: "now-4",
+          date: "2027.02",
+          status: "doing",
+          statusText: "推进中",
+          title: "准备数模（MCM/ICM）AI 工作流与春季行研日常实习投递",
+          detail: "沉淀一套可复用到实证研究的建模辅助 Skill，并在春节后推进 0→1 的行研日常实习。",
+          boundary: "探索期计划，会随实际机会与学习反馈动态调整。"
+        }
+      ],
+      progress: [
+        {
+          id: "prog-reports",
+          name: "公开财报精读与拆解",
+          sub: "累计用工作流+人工复核拆解的上市公司公开财报",
+          current: 2,
+          target: 30,
+          unit: "份",
+          type: "bar",
+          note: "已验证：中际旭创、寒武纪 2026 Q3",
+          legend: "长期目标 30 份"
+        },
+        {
+          id: "prog-posts",
+          name: "公开作品与踩坑复盘",
+          sub: "每一格代表一篇经得起追问的高密度长文",
+          current: 3,
+          target: 12,
+          unit: "篇",
+          type: "blocks",
+          note: "黑块已完成 · 橙块进行中 · 空心待写",
+          legend: "年度目标 12 篇"
+        },
+        {
+          id: "prog-intern",
+          name: "行研实习里程碑",
+          sub: "从作品集准备到 0→1 日常实习与进阶研究",
+          current: 1,
+          target: 3,
+          unit: "阶段",
+          type: "blocks",
+          note: "当前处于作品集收尾，准备开启第 1 段",
+          legend: "阶段 1 / 3"
+        },
+        {
+          id: "prog-skills",
+          name: "可复用 AI 工作流 / Skill",
+          sub: "跑通「确定性脚本 + 大模型分析」端到端闭环",
+          current: 1,
+          target: 4,
+          unit: "个",
+          type: "bar",
+          note: "已跑通：财报速读 Agent · 筹备中：数模 Skill",
+          legend: "先闭环再扩展"
+        }
+      ],
+      works: [
+        {
+          id: "work-earnings-agent",
+          category: "AI 与工具",
+          date: "2026.12",
+          title: "A 股财报速读助手（Coze Agent）",
+          summary: "把财报初筛拆成「Python 算指标 + LLM 按护栏分析」两层，在两份 2026 Q3 公开财报上跑通测试。",
+          problem: "新手读上市公司季报/年报时，容易在寻找核心指标、计算同比环比和检查异常信号上耗费大量时间，且直接丢给大模型容易产生数值幻觉。",
+          method: "采用 LLM + Skill + Memory 架构：用 Python 脚本（calc_metrics.py）负责确定性财务指标计算，用分析规则文件（analyst_rules.md）约束 6 条分析师护栏，配合台账表记录跟踪结果。",
+          result: "已在两份 2026 Q3 公开披露财报（中际旭创、寒武纪）上完成端到端跑通与交叉核验，能够稳定输出结构化速读卡片与重点关注点。",
+          boundary: "只处理公开披露财报，严禁上传任何非公开材料；它解决的是“初筛提效”，不能替代对行业格局、管理层与估值体系的深度研究。"
+        },
+        {
+          id: "work-site-mvp",
+          category: "踩坑复盘",
+          date: "2026.12",
+          title: "个人网站从 0 到 1：为什么我决定放弃复杂结构",
+          summary: "从想做“数字花园”到收敛成一个单页 HTML：想通了「内容密度」比「酷炫壳子」重要得多。",
+          problem: "决定建站时最容易掉进的陷阱是：花好几天挑主题、设计多级目录、想加评论区和动效，结果上线前就已经耗光了写内容的耐心。",
+          method: "强制切割「私密知识库」与「公开网站」：原始草稿、情绪和未验证想法留在本地 Markdown；公开站只保留 4 个板块，把全部数据收拢在顶部一个 SITE_DATA 对象里，零构建成本直接丢进 GitHub。",
+          result: "用最朴素的暖白底、炭黑字和亮橙强调色完成 V1 原型，同时内置 llms.txt 文本视图，人类扫读轻松，AI 抓取也没歧义。",
+          boundary: "没有做后端搜索、相册库和评论功能。现阶段如果因为追求功能齐全而耽误写作，反而是本末倒置。"
+        },
+        {
+          id: "work-presentation",
+          category: "AI 与工具",
+          date: "2026.12",
+          title: "AI 行研提效工具演示（结构化汇报稿）",
+          summary: "把技术原型翻译成面试官和业务带教能一眼看懂的 1 页式/A4 可打印作品展示。",
+          problem: "技术实现细节太多时，非技术背景的面试官很难在 30 秒内看懂“你到底解决了什么问题、和直接用 ChatGPT 有什么区别”。",
+          method: "围绕业务痛点、架构拆解、真实样本对照以及客观限制 4 个维度重构表达，把内部代码和规则提炼成清晰的图表与结论。",
+          result: "形成可随简历附带的演示材料，明确区分“已验证的能力”与“尚未覆盖的边界”，避免过度包装。",
+          boundary: "目前仅针对 A 股财报速读这一单点场景，后续需结合真实实习中的卖方/买方工作流继续迭代。"
+        },
+        {
+          id: "work-modeling-skill",
+          category: "研究与方法",
+          date: "2027.02",
+          title: "数模与实证研究 AI 工作流（筹备中）",
+          summary: "探索如何把确定性统计检验、代码复现与 AI 辅助论证结合，形成可复用的研究 Skill。",
+          problem: "做数模比赛和实证研究时，最大的风险不是写不出代码，而是假设检验不严谨、口径前后打架，以及 AI 生成的解释脱离真实数据。",
+          method: "延续“成熟工具 + Python 计算与 LLM 分析分离”的原则，把数据处理、模型检验与文字撰写的边界划清，建立可追溯的检查清单。",
+          result: "目前处于框架设计与素材积累阶段，预计在 2027 年 2 月实战中完成第一轮验证并公开复盘。",
+          boundary: "尚未产出最终实测结果，这里先公开挂号作为进度监督；完成后再补齐真实指标与踩坑细节。"
+        }
+      ]
+    };
+
+    const categories = ["全部", "AI 与工具", "研究与方法", "踩坑复盘"];
+    let activeCategory = "全部";
+    let activeWorkIndex = -1;
+
+    // Helpers
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("复制失败，请手动选中复制");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function buildLlmsText() {
+      const metaLines = SITE_DATA.meta.map(m => `- ${m.label}: ${m.value}`).join("\n");
+      const nowLines = SITE_DATA.now.map(n => `- [${n.date}][${n.statusText}] ${n.title}`).join("\n");
+      const progLines = SITE_DATA.progress.map(p => `- ${p.name}: ${p.current}/${p.target} ${p.unit}（${p.note}）`).join("\n");
+      const workLines = SITE_DATA.works.map(w => [
+        `### ${w.title} (${w.category} · ${w.date})`,
+        `- 摘要: ${w.summary}`,
+        `- 问题: ${w.problem}`,
+        `- 方法: ${w.method}`,
+        `- 结果: ${w.result}`,
+        `- 边界: ${w.boundary}`
+      ].join("\n")).join("\n\n");
+
+      return `# 中和 (Henry) — 个人档案与公开知识库
+> 最后更新: ${SITE_DATA.updatedAt}
+> 联系方式: ${SITE_DATA.email}
+
+## 简介
+${SITE_DATA.bio}
+
+## 当前快照
+${metaLines}
+
+## 最新动态
+${nowLines}
+
+## 长期进度
+${progLines}
+
+## 作品与复盘
+${workLines}
+`;
+    }
+
+    // Render Hero & Meta
+    function renderHero() {
+      document.getElementById("heroBio").textContent = SITE_DATA.bio;
+      document.getElementById("updatedAt").textContent = `更新于 ${SITE_DATA.updatedAt}`;
+      const list = document.getElementById("metaList");
+      list.innerHTML = SITE_DATA.meta.map(item => `
+        <div class="meta-item">
+          <span class="meta-label">${escapeHtml(item.label)}</span>
+          <span class="meta-val">${escapeHtml(item.value)}</span>
+        </div>
+      `).join("");
+    }
+
+    // Render Now Timeline
+    function renderNow() {
+      const wrap = document.getElementById("nowList");
+      wrap.innerHTML = SITE_DATA.now.map((item, idx) => {
+        const tagCls = item.status === "done" ? "tag-done" : (item.status === "doing" ? "tag-doing" : "tag-plan");
+        return `
+          <button type="button" class="now-row" data-now-idx="${idx}">
+            <span class="now-date">${escapeHtml(item.date)}</span>
+            <span class="now-tag ${tagCls}">${escapeHtml(item.statusText)}</span>
+            <span class="now-text">${escapeHtml(item.title)}</span>
+            <span class="now-arrow">详情 →</span>
+          </button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".now-row").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = SITE_DATA.now[Number(btn.dataset.nowIdx)];
+          openNowDrawer(item);
+        });
+      });
+    }
+
+    // Render Progress Cards
+    function renderProgress() {
+      const grid = document.getElementById("progressGrid");
+      grid.innerHTML = SITE_DATA.progress.map(p => {
+        const pct = Math.max(0, Math.min(100, Math.round((p.current / Math.max(1, p.target)) * 100)));
+        let visual = "";
+        if (p.type === "blocks") {
+          const blocks = [];
+          for (let i = 0; i < p.target; i++) {
+            const cls = i < p.current ? "done" : (i === p.current ? "current" : "");
+            blocks.push(`<span class="block ${cls}" aria-hidden="true"></span>`);
+          }
+          visual = `<div class="block-row" aria-label="进度格点">${blocks.join("")}</div>`;
+        } else {
+          visual = `
+            <div class="bar-track" aria-label="进度条">
+              <div class="bar-fill" style="width:${pct}%"></div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="prog-card">
+            <div class="prog-top">
+              <div>
+                <h3 class="prog-name">${escapeHtml(p.name)}</h3>
+                <p class="prog-sub">${escapeHtml(p.sub)}</p>
+              </div>
+              <div class="prog-figure">${p.current}<small>/ ${p.target}${escapeHtml(p.unit)}</small></div>
+            </div>
+            ${visual}
+            <div class="prog-note">
+              <span>${escapeHtml(p.note)}</span>
+              <span class="prog-legend">${escapeHtml(p.legend)}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Render Filter & Works
+    function renderFilters() {
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = categories.map(cat => `
+        <button type="button" class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${escapeHtml(cat)}">
+          ${escapeHtml(cat)}
+        </button>
+      `).join("");
+
+      bar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderWorks();
+        });
+      });
+    }
+
+    function renderWorks() {
+      const grid = document.getElementById("worksGrid");
+      const items = activeCategory === "全部"
+        ? SITE_DATA.works
+        : SITE_DATA.works.filter(w => w.category === activeCategory);
+
+      grid.innerHTML = items.map(w => {
+        const globalIdx = SITE_DATA.works.findIndex(x => x.id === w.id);
+        return `
+          <article class="work-card" tabindex="0" role="button" data-work-idx="${globalIdx}">
+            <div>
+              <div class="work-meta">
+                <span class="work-cat">${escapeHtml(w.category)}</span>
+                <span style="font-family: var(--mono);">${escapeHtml(w.date)}</span>
+              </div>
+              <h3 class="work-title">${escapeHtml(w.title)}</h3>
+              <p class="work-summary">${escapeHtml(w.summary)}</p>
+            </div>
+            <div class="work-foot">
+              <span>问题 · 方法 · 结果 · 边界</span>
+              <span class="work-read">阅读全文 →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".work-card").forEach(card => {
+        const open = () => openWorkDrawer(Number(card.dataset.workIdx));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    // Drawer controls
+    const overlay = document.getElementById("drawerOverlay");
+    const drawerLabel = document.getElementById("drawerLabel");
+    const drawerBody = document.getElementById("drawerBody");
+    const drawerFoot = document.getElementById("drawerFoot");
+
+    function showDrawer() {
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() {
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function openNowDrawer(item) {
+      activeWorkIndex = -1;
+      drawerLabel.textContent = `最新动态 · ${item.date}`;
+      drawerBody.innerHTML = `
+        <h3 class="drawer-title" id="drawerTitle">${escapeHtml(item.title)}</h3>
+        <div class="drawer-meta">状态：${escapeHtml(item.statusText)} · 记录日期：${escapeHtml(item.date)}</div>
+        <div class="article-block">
+          <h4>进展说明</h4>
+          <p>${escapeHtml(item.detail)}</p>
+        </div>
+        <div class="article-block">
+          <h4>说明与边界</h4>
+          <div class="boundary-box">${escapeHtml(item.boundary)}</div>
+        </div>
+      `;
+      drawerFoot.innerHTML = `
+        <span style="font-size:12.5px;color:var(--ink-muted);">来自「二、最新动态」</span>
+        <button type="button" class="btn-outline" id="drawerCloseInline">返回页面</button>
+      `;
+      document.getElementById("drawerCloseInline").addEventListener("click", closeDrawer);
+      showDrawer();
+    }
+
+    function openWorkDrawer(idx) {
+      activeWorkIndex = idx;
+      const w = SITE_DATA.works[idx];
+      if (!w) return;
+      drawerLabel.textContent = `作品与复盘 · ${w.category}`;
+      drawerBody.innerHTML = `
+        <h3 class="drawer-title" id="drawerTitle">${escapeHtml(w.title)}</h3>
+        <div class="drawer-meta">${escapeHtml(w.date)} · 结构：问题 / 方法 / 结果 / 边界</div>
+        <div class="article-block">
+          <h4>要解决的问题</h4>
+          <p>${escapeHtml(w.problem)}</p>
+        </div>
+        <div class="article-block">
+          <h4>方法与做法</h4>
+          <p>${escapeHtml(w.method)}</p>
+        </div>
+        <div class="article-block">
+          <h4>真实结果</h4>
+          <p>${escapeHtml(w.result)}</p>
+        </div>
+        <div class="article-block">
+          <h4>客观边界与反思</h4>
+          <div class="boundary-box">${escapeHtml(w.boundary)}</div>
+        </div>
+      `;
+      const prevDisabled = idx <= 0 ? "disabled style='opacity:0.4;cursor:not-allowed'" : "";
+      const nextDisabled = idx >= SITE_DATA.works.length - 1 ? "disabled style='opacity:0.4;cursor:not-allowed'" : "";
+      drawerFoot.innerHTML = `
+        <button type="button" class="btn-outline" id="prevWorkBtn" ${prevDisabled}>← 上一篇</button>
+        <span style="font-family:var(--mono);font-size:12px;color:var(--ink-muted);">${idx + 1} / ${SITE_DATA.works.length}</span>
+        <button type="button" class="btn-outline" id="nextWorkBtn" ${nextDisabled}>下一篇 →</button>
+      `;
+      const prevBtn = document.getElementById("prevWorkBtn");
+      const nextBtn = document.getElementById("nextWorkBtn");
+      if (idx > 0) prevBtn.addEventListener("click", () => openWorkDrawer(idx - 1));
+      if (idx < SITE_DATA.works.length - 1) nextBtn.addEventListener("click", () => openWorkDrawer(idx + 1));
+      showDrawer();
+    }
+
+    function openLlmsDrawer() {
+      activeWorkIndex = -1;
+      const text = buildLlmsText();
+      drawerLabel.textContent = "AI 可读层 · /llms.txt";
+      drawerBody.innerHTML = `
+        <h3 class="drawer-title" id="drawerTitle">给 AI 初筛阅读的纯文本摘要</h3>
+        <div class="drawer-meta">自动从 SITE_DATA 生成 · 也可直接保存为仓库根目录的 llms.txt</div>
+        <p style="font-size:14px;color:var(--ink-secondary);margin-bottom:16px;">
+          相比花哨排版，未来负责初筛的 AI Agent 更喜欢干净、结构化、带客观边界的纯文本。把下面内容另存为根目录 <code>llms.txt</code>，或直接发给任何 AI 阅读。
+        </p>
+        <pre class="llms-pre" id="llmsPre">${escapeHtml(text)}</pre>
+      `;
+      drawerFoot.innerHTML = `
+        <span style="font-size:12.5px;color:var(--ink-muted);">已同步当前页面数据</span>
+        <button type="button" class="btn-primary" id="copyLlmsBtn">复制 llms.txt 全文</button>
+      `;
+      document.getElementById("copyLlmsBtn").addEventListener("click", () => {
+        copyText(text, "已复制 llms.txt 文本");
+      });
+      showDrawer();
+    }
+
+    // Global Listeners
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    overlay.addEventListener("click", e => {
+      if (e.target === overlay) closeDrawer();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && overlay.classList.contains("open")) {
+        closeDrawer();
+      }
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", () => {
+      copyText(SITE_DATA.email, `已复制邮箱：${SITE_DATA.email}`);
+    });
+    document.getElementById("openLlmsBtn").addEventListener("click", openLlmsDrawer);
+    document.getElementById("openLlmsHeroBtn").addEventListener("click", openLlmsDrawer);
+    document.getElementById("openLlmsFooterBtn").addEventListener("click", openLlmsDrawer);
+
+    // Active nav highlight on scroll
+    const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+    const sections = navLinks.map(l => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+    window.addEventListener("scroll", () => {
+      let currentId = sections[0] ? sections[0].id : "";
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 130) currentId = sec.id;
+      }
+      navLinks.forEach(l => {
+        l.classList.toggle("active", l.getAttribute("href") === `#${currentId}`);
+      });
+    }, { passive: true });
+
+    // Init
+    renderHero();
+    renderNow();
+    renderProgress();
+    renderFilters();
+    renderWorks();
+  </script>
+</body>
+</html>
