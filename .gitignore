@@ -1,0 +1,6 @@
+# 个人网站仓库：白名单模式，只允许公开文件进入 Git
+# 其余一切（私密 Markdown、知识库、本地文件）默认全部屏蔽
+*
+!.gitignore
+!index.html
+!llms.txt
